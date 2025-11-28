@@ -1,0 +1,1966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courses - Training Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #11131c;
+            --secondary: #0f0638;
+            --accent: #190c7c;
+            --light: #f8f9fa;
+            --dark: #364655;
+            --success: #4bb543;
+            --warning: #ff9e00;
+            --danger: #e63946;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+            --primary-yellow: #ffc107;
+            --dark-overlay: rgba(40, 40, 40, 0.75);
+            --text-white: #ffffff;
+            --text-dark: #333333;
+        }
+
+        body {
+            background-color: #f5f7fb;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            
+        }
+
+        /* --- MOBE HERO SECTION --- */
+        .hero-section {
+           background-image: url('header img.png'); 
+            background-blend-mode: multiply;
+            background-color: rgba(40, 40, 40, 0.75); 
+
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            
+            color: white;
+            height: 600px; 
+            padding: 0 50px;
+            
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- MOBE NAVBAR --- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            position: relative;
+            z-index: 10;
+        }
+
+        .logo {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: var(--primary-yellow);
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo span {
+            font-size: 1.8em;
+            margin-right: 2px;
+        }
+        
+        .nav-links {
+            display: flex;
+            margin-left: 300px; 
+            flex-grow: 1; 
+        }
+        
+        .nav-links a {
+            color: var(--text-white);
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 0.9em;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary-yellow);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--primary-yellow);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        
+        .auth-buttons {
+            display: flex;
+        }
+        
+        .auth-buttons a {
+            text-decoration: none;
+            padding: 8px 15px;
+            margin-left: 10px;
+            border-radius: 3px;
+            font-size: 0.9em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+         .join-now {
+            background-color: var(--primary-yellow);
+            color: var(--text-dark);
+            border: none;
+        }
+        
+        .join-now:hover {
+            background-color: #e0a800;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+
+        /* --- MOBE HERO CONTENT --- */
+        .hero-content {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-bottom: 50px;
+            max-width: 650px;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .hero-content h1 {
+            font-size: 3em;
+            margin-top: 0;
+            margin-bottom: 10px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .hero-content p {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            max-width: 90%;
+        }
+        
+        .hero-content strong {
+            color: var(--primary-yellow);
+        }
+
+        /* MOBE */
+        .search-box {
+            display: flex;
+            width: 100%; 
+            max-width: 550px; 
+            margin-top: 20px;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .search-box input {
+            flex-grow: 1; 
+            padding: 15px 20px;
+            border: none;
+            font-size: 1em;
+            outline: none;
+            color: var(--text-dark);
+        }
+        
+        .search-box input:focus {
+            box-shadow: inset 0 0 0 2px var(--primary-yellow);
+        }
+
+        .search-box button {
+            background-color: var(--primary-yellow);
+            color: var(--text-dark);
+            padding: 15px 30px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+        }
+        
+        .search-box button:hover {
+            background-color: #e0a800;
+        }
+
+        /* Section Title */
+        .section-title {
+            text-align: center;
+            margin: 50px 0 30px;
+            color: var(--secondary);
+            font-size: 2.2rem;
+        }
+
+        /* Filters Section */
+        .filters {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            margin-bottom: 30px;
+        }
+
+        .filter-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 15px;
+        }
+
+        .filter-group {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .filter-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .filter-select {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid var(--light-gray);
+            border-radius: 5px;
+            background-color: white;
+            font-size: 1rem;
+        }
+
+        .search-box-filter {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .search-box-filter input {
+            flex: 1;
+            padding: 10px 15px;
+            border: 1px solid var(--light-gray);
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .cta-button {
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .cta-button:hover {
+            background-color: #190c7c;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+        }
+
+
+
+        /* Course Catalog */
+        .course-catalog {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+            
+        }
+
+        .course-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .course-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .course-image {
+            height: 200px;
+            background-color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .course-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .course-card:hover .course-image img {
+            transform: scale(1.05);
+        }
+
+        .course-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: var(--accent);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .course-content {
+            padding: 20px;
+        }
+
+        .course-content h3 {
+            margin-bottom: 10px;
+            color: var(--secondary);
+            font-size: 1.3rem;
+        }
+
+        .course-provider {
+            color: var(--gray);
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+
+        .course-pricing {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .current-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .original-price {
+            font-size: 1rem;
+            color: var(--gray);
+            text-decoration: line-through;
+        }
+
+        .discount {
+            background-color: var(--danger);
+            color: white;
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .course-features {
+            list-style: none;
+            margin: 15px 0;
+        }
+
+        .course-features li {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .course-features i {
+            color: var(--success);
+        }
+
+        /* Course Details Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background-color: white;
+            max-width: 900px;
+            margin: 50px auto;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            animation: modalFade 0.3s;
+        }
+
+        @keyframes modalFade {
+            from {opacity: 0; transform: translateY(-50px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+
+        .modal-header {
+            padding: 20px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            font-size: 1.8rem;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-body {
+            padding: 30px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .course-details-image {
+            height: 300px;
+            background-color: var(--light-gray);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .course-details-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .course-info h3 {
+            margin-bottom: 15px;
+            color: var(--secondary);
+            font-size: 1.5rem;
+        }
+
+        .course-description {
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+
+        .pricing-details {
+            background-color: var(--light);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .enrollment-info {
+            background-color: #e8f4fc;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid var(--accent);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-secondary {
+            background-color: var(--gray);
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Payment Modal */
+        .payment-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1001;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .payment-content {
+            background-color: white;
+            max-width: 600px;
+            margin: 50px auto;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            animation: modalFade 0.3s;
+        }
+
+        .payment-header {
+            padding: 20px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .payment-header h2 {
+            font-size: 1.8rem;
+        }
+
+        .payment-body {
+            padding: 30px;
+        }
+
+        .payment-summary {
+            background-color: var(--light);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+
+        .payment-summary h3 {
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+
+        .payment-summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .payment-total {
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid var(--light-gray);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--light-gray);
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        .row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .row .form-group {
+            flex: 1;
+        }
+
+        .payment-options {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .payment-option {
+            flex: 1;
+            text-align: center;
+            padding: 15px;
+            border: 2px solid var(--light-gray);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .payment-option.active {
+            border-color: var(--primary);
+            background-color: rgba(83, 105, 203, 0.1);
+        }
+
+        .payment-option i {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .coupon-section {
+            background-color: #f0f8ff;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .coupon-input {
+            display: flex;
+            gap: 10px;
+        }
+
+        .coupon-input input {
+            flex: 1;
+        }
+
+        .coupon-message {
+            margin-top: 10px;
+            font-size: 0.9rem;
+        }
+
+        .success-message {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .success-message i {
+            font-size: 4rem;
+            color: var(--success);
+            margin-bottom: 20px;
+        }
+
+        .success-message h3 {
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 50px 0 20px;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 20px;
+            color: whitesmoke;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column a {
+            color: #adb5bd;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-column a:hover {
+            color: white;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: #495057;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #495057;
+            color: #adb5bd;
+            font-size: 0.9rem;
+        }
+
+        /* Payment Action Buttons */
+        .payment-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .payment-actions .btn {
+            flex: 1;
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin: 40px 0;
+            gap: 10px;
+        }
+
+        .pagination button {
+            padding: 10px 15px;
+            border: 1px solid var(--light-gray);
+            background-color: white;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .pagination button.active {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .pagination button:hover:not(.active) {
+            background-color: var(--light);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero-section {
+                padding: 0 30px;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5em;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 0 20px;
+                min-height: 500px;
+            }
+            
+            .navbar {
+                flex-wrap: wrap;
+            }
+            
+            .nav-links {
+                order: 3;
+                width: 100%;
+                justify-content: center;
+                margin-top: 15px;
+            }
+            
+            .nav-links a {
+                margin: 0 10px;
+            }
+            
+            .hero-content h1 {
+                font-size: 2em;
+            }
+            
+            .hero-content p {
+                font-size: 1.1em;
+            }
+            
+            .filter-row {
+                flex-direction: column;
+            }
+            
+            .course-catalog {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-body {
+                grid-template-columns: 1fr;
+            }
+
+            .payment-options {
+                flex-direction: column;
+            }
+
+            .row {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .payment-actions {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero-section {
+                padding: 0 15px;
+            }
+            
+            .auth-buttons {
+                width: 100%;
+                justify-content: center;
+                margin-top: 15px;
+            }
+            
+            .hero-content h1 {
+                font-size: 1.8em;
+            }
+            
+            .search-box {
+                flex-direction: column;
+            }
+            
+            .search-box input {
+                border-radius: 4px 4px 0 0;
+            }
+            
+            .search-box button {
+                border-radius: 0 0 4px 4px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- MOBE Hero Section -->
+    <header class="hero-section">
+        
+        <nav class="navbar">
+            <div class="logo">
+                <span>T</span>RAINING
+            </div>
+            <div class="nav-links">
+                <a href="home.html">HOME</a>
+                <a href="course.html" class="nav-link active">MY COURSES</a>
+                <a href="jobs.html">JOBS</a>
+                <a href="#">RESOURCES</a>
+                <a href="#">CONTACT</a>
+            </div>  
+           
+        </nav>
+
+        <div class="hero-content">
+              <h1>Learn Anything, Anytime</h1>
+              <p>Upgrade your skills with our <strong>Online Courses & Professional Training</strong></p>
+
+                 <div class="search-box">
+                    <input type="text" placeholder="What course are you searching for?">
+                    <button>SEARCH</button>
+                 </div>
+        </div>
+    </header>
+
+    <!-- Filters Section -->
+    <section class="container">
+        <div class="filters">
+            <div class="filter-row">
+                <div class="filter-group">
+                    <label for="category">Category</label>
+                    <select id="category" class="filter-select">
+                        <option value="all">All Categories</option>
+                        <option value="development">Development</option>
+                        <option value="marketing">Marketing</option>
+                        <option value="design">Design</option>
+                        <option value="data-science">Data Science</option>
+                        <option value="cybersecurity">Cybersecurity</option>
+                        <option value="cloud">Cloud Computing</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="level">Difficulty Level</label>
+                    <select id="level" class="filter-select">
+                        <option value="all">All Levels</option>
+                        <option value="beginner">Beginner</option>
+                        <option value="intermediate">Intermediate</option>
+                        <option value="advanced">Advanced</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="duration">Duration</label>
+                    <select id="duration" class="filter-select">
+                        <option value="all">Any Duration</option>
+                        <option value="short">0-3 Months</option>
+                        <option value="medium">3-6 Months</option>
+                        <option value="long">6+ Months</option>
+                    </select>
+                </div>
+            </div>
+            <div class="search-box-filter">
+                <input type="text" id="search-input" placeholder="Search courses...">
+                <button class="cta-button">Search</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Course Catalog -->
+    <section class="container">
+        <h2 class="section-title">All Courses</h2>
+        <div class="course-catalog">
+            <!-- Java Full Stack Course -->
+            <div class="course-card" data-course="java-fullstack" data-category="development" data-level="intermediate" data-duration="medium">
+                <div class="course-image">
+                    <div class="course-badge">Most Popular</div>
+                    <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Java Full Stack Development">
+                </div>
+                <div class="course-content">
+                    <h3>AI POWERED JAVA FULLSTACK</h3>
+                    <div class="course-provider">Course Training</div>
+                    <div class="course-pricing">
+                        <span class="current-price">&#8377;15,999</span>
+                        <span class="original-price">&#8377; 20,999</span>
+                        <span class="discount">24% OFF</span>
+                    </div>
+                    <ul class="course-features">
+                        <li><i class="fas fa-check-circle"></i> Duration: 6 Months</li>
+                        <li><i class="fas fa-check-circle"></i> Projects: 10+</li>
+                        <li><i class="fas fa-check-circle"></i> Certification Included</li>
+                    </ul>
+                    <button class="cta-button" style="width: 100%;">View Details</button>
+                </div>
+            </div>
+
+            <!-- Digital Marketing Course -->
+            <div class="course-card" data-course="digital-marketing" data-category="marketing" data-level="beginner" data-duration="short">
+                <div class="course-image">
+                    <div class="course-badge">Trending</div>
+                    <img src="https://images.unsplash.com/photo-1432888622747-4eb9a8efeb07?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1474&q=80" alt="Digital Marketing">
+                </div>
+                <div class="course-content">
+                    <h3>DIGITAL MARKETING</h3>
+                    <div class="course-provider">Course Training</div>
+                    <div class="course-pricing">
+                        <span class="current-price"> &#8377;6,999</span>
+                        <span class="original-price">&#8377;40,999</span>
+                        <span class="discount">83% OFF</span>
+                    </div>
+                    <ul class="course-features">
+                        <li><i class="fas fa-check-circle"></i> Duration: 4 Months</li>
+                        <li><i class="fas fa-check-circle"></i> Projects: 8+</li>
+                        <li><i class="fas fa-check-circle"></i> Certification Included</li>
+                    </ul>
+                    <button class="cta-button" style="width: 100%;">View Details</button>
+                </div>
+            </div>
+
+            <!-- Data Analytics Course -->
+            <div class="course-card" data-course="data-analytics" data-category="data-science" data-level="intermediate" data-duration="medium">
+                <div class="course-image">
+                    <div class="course-badge">High Demand</div>
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Data Analytics">
+                </div>
+                <div class="course-content">
+                    <h3>DATA ANALYTICS</h3>
+                    <div class="course-provider">Course Training</div>
+                    <div class="course-pricing">
+                        <span class="current-price">&#8377;12,999</span>
+                        <span class="original-price">&#8377;20,999</span>
+                        <span class="discount">38% OFF</span>
+                    </div>
+                    <ul class="course-features">
+                        <li><i class="fas fa-check-circle"></i> Duration: 5 Months</li>
+                        <li><i class="fas fa-check-circle"></i> Projects: 12+</li>
+                        <li><i class="fas fa-check-circle"></i> Certification Included</li>
+                    </ul>
+                    <button class="cta-button" style="width: 100%;">View Details</button>
+                </div>
+            </div>
+
+            <!-- Graphic Design Course -->
+            <div class="course-card" data-course="graphic-design" data-category="design" data-level="beginner" data-duration="short">
+                <div class="course-image">
+                    <div class="course-badge">Best Value</div>
+                    <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1364&q=80" alt="Graphic Design">
+                </div>
+                <div class="course-content">
+                    <h3>AI POWERED GRAPHIC DESIGN</h3>
+                    <div class="course-provider">Course Training</div>
+                    <div class="course-pricing">
+                        <span class="current-price">&#8377;999</span>
+                        <span class="original-price">&#8377;2,999</span>
+                        <span class="discount">67% OFF</span>
+                    </div>
+                    <ul class="course-features">
+                        <li><i class="fas fa-check-circle"></i> Duration: 3 Months</li>
+                        <li><i class="fas fa-check-circle"></i> Projects: 6+</li>
+                        <li><i class="fas fa-check-circle"></i> Certification Included</li>
+                    </ul>
+                    <button class="cta-button" style="width: 100%;">View Details</button>
+                </div>
+            </div>
+
+            <!-- Cybersecurity Course -->
+            <div class="course-card" data-course="cybersecurity" data-category="cybersecurity" data-level="advanced" data-duration="long">
+                <div class="course-image">
+                    <div class="course-badge">New</div>
+                    <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Cybersecurity">
+                </div>
+                <div class="course-content">
+                    <h3> CYBERSECURITY</h3>
+                    <div class="course-provider">Course Training</div>
+                    <div class="course-pricing">
+                        <span class="current-price">&#8377;18,999</span>
+                        <span class="original-price">&#8377;25,999</span>
+                        <span class="discount">27% OFF</span>
+                    </div>
+                    <ul class="course-features">
+                        <li><i class="fas fa-check-circle"></i> Duration: 7 Months</li>
+                        <li><i class="fas fa-check-circle"></i> Projects: 15+</li>
+                        <li><i class="fas fa-check-circle"></i> Certification Included</li>
+                    </ul>
+                    <button class="cta-button" style="width: 100%;">View Details</button>
+                </div>
+            </div>
+
+            <!-- Cloud Computing Course -->
+            <div class="course-card" data-course="cloud-computing" data-category="cloud" data-level="intermediate" data-duration="medium">
+                <div class="course-image">
+                    <div class="course-badge">High Salary</div>
+                    <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1472&q=80" alt="Cloud Computing">
+                </div>
+                <div class="course-content">
+                    <h3>CLOUD COMPUTING</h3>
+                    <div class="course-provider">Course Training</div>
+                    <div class="course-pricing">
+                        <span class="current-price">&#8377;16,499</span>
+                        <span class="original-price">&#8377;22,999</span>
+                        <span class="discount">28% OFF</span>
+                    </div>
+                    <ul class="course-features">
+                        <li><i class="fas fa-check-circle"></i> Duration: 6 Months</li>
+                        <li><i class="fas fa-check-circle"></i> Projects: 10+</li>
+                        <li><i class="fas fa-check-circle"></i> Certification Included</li>
+                    </ul>
+                    <button class="cta-button" style="width: 100%;">View Details</button>
+                </div>
+            </div>
+
+            <!-- Additional Courses -->
+            <div class="course-card" data-course="python-programming" data-category="development" data-level="beginner" data-duration="short">
+                <div class="course-image">
+                    <div class="course-badge">Beginner Friendly</div>
+                    <img src="https://images.unsplash.com/photo-1526379879527-8559ecfcaec0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Python Programming">
+                </div>
+                <div class="course-content">
+                    <h3>PYTHON PROGRAMMING</h3>
+                    <div class="course-provider">Course Training</div>
+                    <div class="course-pricing">
+                        <span class="current-price">&#8377;8,999</span>
+                        <span class="original-price">&#8377;12,999</span>
+                        <span class="discount">31% OFF</span>
+                    </div>
+                    <ul class="course-features">
+                        <li><i class="fas fa-check-circle"></i> Duration: 3 Months</li>
+                        <li><i class="fas fa-check-circle"></i> Projects: 5+</li>
+                        <li><i class="fas fa-check-circle"></i> Certification Included</li>
+                    </ul>
+                    <button class="cta-button" style="width: 100%;">View Details</button>
+                </div>
+            </div>
+
+            <div class="course-card" data-course="machine-learning" data-category="data-science" data-level="advanced" data-duration="long">
+                <div class="course-image">
+                    <div class="course-badge">Advanced</div>
+                    <img src="https://images.unsplash.com/photo-1555255707-c07966088b7b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1468&q=80" alt="Machine Learning">
+                </div>
+                <div class="course-content">
+                    <h3>MACHINE LEARNING</h3>
+                    <div class="course-provider">Course Training</div>
+                    <div class="course-pricing">
+                        <span class="current-price">&#8377;21,999</span>
+                        <span class="original-price">&#8377;29,999</span>
+                        <span class="discount">27% OFF</span>
+                    </div>
+                    <ul class="course-features">
+                        <li><i class="fas fa-check-circle"></i> Duration: 8 Months</li>
+                        <li><i class="fas fa-check-circle"></i> Projects: 15+</li>
+                        <li><i class="fas fa-check-circle"></i> Certification Included</li>
+                    </ul>
+                    <button class="cta-button" style="width: 100%;">View Details</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination">
+            <button class="active">1</button>
+            <button>2</button>
+            <button>3</button>
+            <button>Next</button>
+        </div>
+    </section>
+
+    <!-- Course Details Modals -->
+    <!-- Java Full Stack Modal -->
+    <div class="modal" id="java-fullstack-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>AI Powered Java Full Stack by FLM Nov 2025</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="course-details-image">
+                    <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Java Full Stack Development">
+                </div>
+                <div class="course-info">
+                    <h3>Course Overview</h3>
+                    <p class="course-description">
+                        Master full-stack Java development with AI integration. This comprehensive course covers front-end technologies, back-end development with Java Spring Boot, database management, and deployment strategies. Learn to build scalable web applications with AI features.
+                    </p>
+                    
+                    <div class="pricing-details">
+                        <h4>Pricing Information</h4>
+                        <div class="course-pricing" style="margin: 15px 0;">
+                            <span class="current-price">&#8377;15,999</span>
+                            <span class="original-price">&#8377;20,999</span>
+                            <span class="discount">24% OFF</span>
+                        </div>
+                        <p><strong>Payment Options:</strong> One-time payment or 6-month installment plan available</p>
+                    </div>
+                    
+                    <div class="enrollment-info">
+                        <h4>Enrollment Details</h4>
+                        <p><strong>Start Date:</strong> November 1, 2025</p>
+                        <p><strong>Duration:</strong> 6 months (240+ hours of content)</p>
+                        <p><strong>Format:</strong> Online with live sessions and mentor support</p>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button class="btn btn-primary enroll-btn" data-course="java-fullstack" data-price="15999">Enroll Now</button>
+                        <button class="btn btn-outline">Download Syllabus</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Digital Marketing Modal -->
+    <div class="modal" id="digital-marketing-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>AI Powered Digital Marketing By FLM Dec 2025</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="course-details-image">
+                    <img src="https://images.unsplash.com/photo-1432888622747-4eb9a8efeb07?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1474&q=80" alt="Digital Marketing">
+                </div>
+                <div class="course-info">
+                    <h3>Course Overview</h3>
+                    <p class="course-description">
+                        Transform your marketing skills with AI-powered strategies. Learn SEO, social media marketing, content creation, analytics, and automation tools. Implement AI solutions to optimize campaigns and maximize ROI for businesses of all sizes.
+                    </p>
+                    
+                    <div class="pricing-details">
+                        <h4>Pricing Information</h4>
+                        <div class="course-pricing" style="margin: 15px 0;">
+                            <span class="current-price">&#8377;6,999</span>
+                            <span class="original-price">&#8377;40,999</span>
+                            <span class="discount">83% OFF</span>
+                        </div>
+                        <p><strong>Payment Options:</strong> One-time payment or 4-month installment plan available</p>
+                    </div>
+                    
+                    <div class="enrollment-info">
+                        <h4>Enrollment Details</h4>
+                        <p><strong>Start Date:</strong> December 15, 2025</p>
+                        <p><strong>Duration:</strong> 4 months (180+ hours of content)</p>
+                        <p><strong>Format:</strong> Online with live sessions and mentor support</p>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button class="btn btn-primary enroll-btn" data-course="digital-marketing" data-price="6999">Enroll Now</button>
+                        <button class="btn btn-outline">Download Syllabus</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Data Analytics Modal -->
+    <div class="modal" id="data-analytics-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>AI Powered Data Analytics By FLM Jan 2026</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="course-details-image">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Data Analytics">
+                </div>
+                <div class="course-info">
+                    <h3>Course Overview</h3>
+                    <p class="course-description">
+                        Master data analytics with AI-powered tools and techniques. Learn to extract insights from complex datasets, create predictive models, and visualize data for business intelligence. Gain hands-on experience with industry-standard tools and real-world projects.
+                    </p>
+                    
+                    <div class="pricing-details">
+                        <h4>Pricing Information</h4>
+                        <div class="course-pricing" style="margin: 15px 0;">
+                            <span class="current-price">&#8377;12,999</span>
+                            <span class="original-price">&#8377;20,999</span>
+                            <span class="discount">38% OFF</span>
+                        </div>
+                        <p><strong>Payment Options:</strong> One-time payment or 5-month installment plan available</p>
+                    </div>
+                    
+                    <div class="enrollment-info">
+                        <h4>Enrollment Details</h4>
+                        <p><strong>Start Date:</strong> January 10, 2026</p>
+                        <p><strong>Duration:</strong> 5 months (200+ hours of content)</p>
+                        <p><strong>Format:</strong> Online with live sessions and mentor support</p>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button class="btn btn-primary enroll-btn" data-course="data-analytics" data-price="12999">Enroll Now</button>
+                        <button class="btn btn-outline">Download Syllabus</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Graphic Design Modal -->
+    <div class="modal" id="graphic-design-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>AI Powered Graphic Design By FLM Feb 2026</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="course-details-image">
+                    <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1364&q=80" alt="Graphic Design">
+                </div>
+                <div class="course-info">
+                    <h3>Course Overview</h3>
+                    <p class="course-description">
+                        Unleash your creativity with AI-powered graphic design tools. Learn professional design principles, typography, color theory, and branding. Master industry-standard software while exploring how AI can enhance your design workflow and creativity.
+                    </p>
+                    
+                    <div class="pricing-details">
+                        <h4>Pricing Information</h4>
+                        <div class="course-pricing" style="margin: 15px 0;">
+                            <span class="current-price">&#8377;999</span>
+                            <span class="original-price">&#8377;2,999</span>
+                            <span class="discount">67% OFF</span>
+                        </div>
+                        <p><strong>Payment Options:</strong> One-time payment or 3-month installment plan available</p>
+                    </div>
+                    
+                    <div class="enrollment-info">
+                        <h4>Enrollment Details</h4>
+                        <p><strong>Start Date:</strong> February 5, 2026</p>
+                        <p><strong>Duration:</strong> 3 months (120+ hours of content)</p>
+                        <p><strong>Format:</strong> Online with live sessions and mentor support</p>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button class="btn btn-primary enroll-btn" data-course="graphic-design" data-price="999">Enroll Now</button>
+                        <button class="btn btn-outline">Download Syllabus</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cybersecurity Modal -->
+    <div class="modal" id="cybersecurity-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>AI Powered Cybersecurity By FLM Mar 2026</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="course-details-image">
+                    <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Cybersecurity">
+                </div>
+                <div class="course-info">
+                    <h3>Course Overview</h3>
+                    <p class="course-description">
+                        Become a cybersecurity expert with AI-enhanced security solutions. Learn network security, ethical hacking, threat intelligence, and incident response. Master how to use AI for threat detection and prevention in modern cybersecurity environments.
+                    </p>
+                    
+                    <div class="pricing-details">
+                        <h4>Pricing Information</h4>
+                        <div class="course-pricing" style="margin: 15px 0;">
+                            <span class="current-price">&#8377;18,999</span>
+                            <span class="original-price">&#8377;25,999</span>
+                            <span class="discount">27% OFF</span>
+                        </div>
+                        <p><strong>Payment Options:</strong> One-time payment or 7-month installment plan available</p>
+                    </div>
+                    
+                    <div class="enrollment-info">
+                        <h4>Enrollment Details</h4>
+                        <p><strong>Start Date:</strong> March 15, 2026</p>
+                        <p><strong>Duration:</strong> 7 months (280+ hours of content)</p>
+                        <p><strong>Format:</strong> Online with live sessions and mentor support</p>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button class="btn btn-primary enroll-btn" data-course="cybersecurity" data-price="18999">Enroll Now</button>
+                        <button class="btn btn-outline">Download Syllabus</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cloud Computing Modal -->
+    <div class="modal" id="cloud-computing-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>AI Powered Cloud Computing By FLM Apr 2026</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="course-details-image">
+                    <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1472&q=80" alt="Cloud Computing">
+                </div>
+                <div class="course-info">
+                    <h3>Course Overview</h3>
+                    <p class="course-description">
+                        Master cloud computing with AI integration for scalable solutions. Learn AWS, Azure, and Google Cloud platforms, containerization, serverless architecture, and DevOps practices. Understand how AI can optimize cloud resource management and deployment.
+                    </p>
+                    
+                    <div class="pricing-details">
+                        <h4>Pricing Information</h4>
+                        <div class="course-pricing" style="margin: 15px 0;">
+                            <span class="current-price">&#8377;16,499</span>
+                            <span class="original-price">&#8377;22,999</span>
+                            <span class="discount">28% OFF</span>
+                        </div>
+                        <p><strong>Payment Options:</strong> One-time payment or 6-month installment plan available</p>
+                    </div>
+                    
+                    <div class="enrollment-info">
+                        <h4>Enrollment Details</h4>
+                        <p><strong>Start Date:</strong> April 1, 2026</p>
+                        <p><strong>Duration:</strong> 6 months (240+ hours of content)</p>
+                        <p><strong>Format:</strong> Online with live sessions and mentor support</p>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button class="btn btn-primary enroll-btn" data-course="cloud-computing" data-price="16499">Enroll Now</button>
+                        <button class="btn btn-outline">Download Syllabus</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Python Programming Modal -->
+    <div class="modal" id="python-programming-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>AI Powered Python Programming By FLM May 2026</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="course-details-image">
+                    <img src="https://images.unsplash.com/photo-1526379879527-8559ecfcaec0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Python Programming">
+                </div>
+                <div class="course-info">
+                    <h3>Course Overview</h3>
+                    <p class="course-description">
+                        Learn Python programming from basics to advanced concepts with AI applications. Master data structures, algorithms, web development, and automation. Build real-world projects and understand how Python powers AI and machine learning applications.
+                    </p>
+                    
+                    <div class="pricing-details">
+                        <h4>Pricing Information</h4>
+                        <div class="course-pricing" style="margin: 15px 0;">
+                            <span class="current-price">&#8377;8,999</span>
+                            <span class="original-price">&#8377;12,999</span>
+                            <span class="discount">31% OFF</span>
+                        </div>
+                        <p><strong>Payment Options:</strong> One-time payment or 3-month installment plan available</p>
+                    </div>
+                    
+                    <div class="enrollment-info">
+                        <h4>Enrollment Details</h4>
+                        <p><strong>Start Date:</strong> May 10, 2026</p>
+                        <p><strong>Duration:</strong> 3 months (120+ hours of content)</p>
+                        <p><strong>Format:</strong> Online with live sessions and mentor support</p>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button class="btn btn-primary enroll-btn" data-course="python-programming" data-price="8999">Enroll Now</button>
+                        <button class="btn btn-outline">Download Syllabus</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Machine Learning Modal -->
+    <div class="modal" id="machine-learning-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>AI Powered Machine Learning By FLM Jun 2026</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="course-details-image">
+                    <img src="https://images.unsplash.com/photo-1555255707-c07966088b7b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1468&q=80" alt="Machine Learning">
+                </div>
+                <div class="course-info">
+                    <h3>Course Overview</h3>
+                    <p class="course-description">
+                        Dive deep into machine learning algorithms and AI model development. Learn supervised and unsupervised learning, neural networks, deep learning, and natural language processing. Build and deploy ML models for real-world applications and business solutions.
+                    </p>
+                    
+                    <div class="pricing-details">
+                        <h4>Pricing Information</h4>
+                        <div class="course-pricing" style="margin: 15px 0;">
+                            <span class="current-price">&#8377;21,999</span>
+                            <span class="original-price">&#8377;29,999</span>
+                            <span class="discount">27% OFF</span>
+                        </div>
+                        <p><strong>Payment Options:</strong> One-time payment or 8-month installment plan available</p>
+                    </div>
+                    
+                    <div class="enrollment-info">
+                        <h4>Enrollment Details</h4>
+                        <p><strong>Start Date:</strong> June 5, 2026</p>
+                        <p><strong>Duration:</strong> 8 months (320+ hours of content)</p>
+                        <p><strong>Format:</strong> Online with live sessions and mentor support</p>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button class="btn btn-primary enroll-btn" data-course="machine-learning" data-price="21999">Enroll Now</button>
+                        <button class="btn btn-outline">Download Syllabus</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div class="payment-modal" id="payment-modal">
+        <div class="payment-content">
+            <div class="payment-header">
+                <h2>Complete Your Enrollment</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="payment-body">
+                <div id="payment-form">
+                    <div class="payment-summary">
+                        <h3>Order Summary</h3>
+                        <div class="payment-summary-item">
+                            <span>Course Price</span>
+                            <span id="course-price">&#8377;0.00</span>
+                        </div>
+                        <div class="payment-summary-item">
+                            <span>Platform Fee</span>
+                            <span>&#8377;99.00</span>
+                        </div>
+                        <div class="payment-summary-item">
+                            <span>Tax (10%)</span>
+                            <span id="tax-amount">&#8377;0.00</span>
+                        </div>
+                        <div class="payment-total">
+                            <span>Total</span>
+                            <span id="total-amount">&#8377;0.00</span>
+                        </div>
+                    </div>
+
+                    <div class="coupon-section">
+                        <h4>Apply Coupon Code</h4>
+                        <div class="coupon-input">
+                            <input type="text" class="form-control" id="coupon-code" placeholder="Enter coupon code">
+                            <button class="btn btn-outline" id="apply-coupon">Apply</button>
+                        </div>
+                        <div class="coupon-message" id="coupon-message"></div>
+                    </div>
+
+                    <h3>Payment Method</h3>
+                    <div class="payment-options">
+                        <div class="payment-option active" data-method="card">
+                            <i class="far fa-credit-card"></i>
+                            <p>Credit/Debit Card</p>
+                        </div>
+                        <div class="payment-option" data-method="paypal">
+                            <i class="fab fa-paypal"></i>
+                            <p>PayPal</p>
+                        </div>
+                        <div class="payment-option" data-method="bank">
+                            <i class="fas fa-university"></i>
+                            <p>Bank Transfer</p>
+                        </div>
+                    </div>
+
+                    <div id="card-payment-form">
+                        <div class="form-group">
+                            <label for="card-number">Card Number</label>
+                            <input type="text" class="form-control" id="card-number" placeholder="1234 5678 9012 3456">
+                        </div>
+                        <div class="row">
+                            <div class="form-group">
+                                <label for="expiry-date">Expiry Date</label>
+                                <input type="text" class="form-control" id="expiry-date" placeholder="MM/YY">
+                            </div>
+                            <div class="form-group">
+                                <label for="cvv">CVV</label>
+                                <input type="text" class="form-control" id="cvv" placeholder="123">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="card-name">Name on Card</label>
+                            <input type="text" class="form-control" id="card-name" placeholder="John Doe">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" class="form-control" id="email" placeholder="your.email@example.com">
+                    </div>
+
+                    <!-- Back and Complete Payment Buttons -->
+                    <div class="payment-actions">
+                        <button class="btn btn-secondary" id="back-to-course">
+                            <i class="fas fa-arrow-left"></i> Back to Course
+                        </button>
+                        <button class="btn btn-primary" id="complete-payment">
+                            Complete Payment
+                        </button>
+                    </div>
+                </div>
+
+                <div id="payment-success" style="display: none;">
+                    <div class="success-message">
+                        <i class="fas fa-check-circle"></i>
+                        <h3>Payment Successful!</h3>
+                        <p>Thank you for enrolling in <span id="success-course-name">Course Name</span>.</p>
+                        <p>You will receive a confirmation email shortly with access instructions.</p>
+                        <button class="btn btn-primary" id="back-to-courses" style="margin-top: 20px;">Back to Courses</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Training</h3>
+                    <p>Providing industry-relevant AI-powered training programs to help professionals advance their careers since 2020.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">All Courses</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Success Stories</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Programs</h3>
+                    <ul>
+                        <li><a href="#">Java Full Stack</a></li>
+                        <li><a href="#">Digital Marketing</a></li>
+                        <li><a href="#">Data Analytics</a></li>
+                        <li><a href="#">Graphic Design</a></li>
+                        <li><a href="#">Cybersecurity</a></li>
+                        <li><a href="#">Cloud Computing</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Manjera majestic Kukatpally Hyderabad Telangana</li>
+                        <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-envelope"></i> info@treffersourcetechnologies.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2017 treffersourcetechnologies . All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+   <script>
+    // Modal functionality
+    document.addEventListener('DOMContentLoaded', function() {
+        const courseCards = document.querySelectorAll('.course-card');
+        const modals = document.querySelectorAll('.modal');
+        const closeButtons = document.querySelectorAll('.close-modal');
+        const enrollButtons = document.querySelectorAll('.enroll-btn');
+        const paymentModal = document.getElementById('payment-modal');
+        const paymentOptions = document.querySelectorAll('.payment-option');
+        const applyCouponBtn = document.getElementById('apply-coupon');
+        const completePaymentBtn = document.getElementById('complete-payment');
+        const backToCoursesBtn = document.getElementById('back-to-courses');
+        const backToCourseBtn = document.getElementById('back-to-course');
+        
+        // Filter elements
+        const categoryFilter = document.getElementById('category');
+        const levelFilter = document.getElementById('level');
+        const durationFilter = document.getElementById('duration');
+        const searchInput = document.getElementById('search-input');
+        const searchButton = document.querySelector('.search-box-filter .cta-button');
+        
+        let currentCourse = '';
+        let currentPrice = 0;
+        let couponApplied = false;
+        let lastCourseModal = null;
+        
+        // Open modal when course card is clicked
+        courseCards.forEach(card => {
+            card.addEventListener('click', function() {
+                const courseId = this.getAttribute('data-course');
+                const modal = document.getElementById(`${courseId}-modal`);
+                if (modal) {
+                    modal.style.display = 'block';
+                    document.body.style.overflow = 'hidden'; // Prevent scrolling
+                    lastCourseModal = modal;
+                }
+            });
+        });
+        
+        // Close modal when close button is clicked
+        closeButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const modal = this.closest('.modal');
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto'; // Re-enable scrolling
+            });
+        });
+        
+        // Close modal when clicking outside the modal content
+        modals.forEach(modal => {
+            modal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.style.display = 'none';
+                    document.body.style.overflow = 'auto'; // Re-enable scrolling
+                }
+            });
+        });
+        
+        // Enroll button click handler
+        enrollButtons.forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const courseId = this.getAttribute('data-course');
+                const price = parseFloat(this.getAttribute('data-price'));
+                
+                // Set current course and price
+                currentCourse = courseId;
+                currentPrice = price;
+                
+                // Store reference to the course modal
+                lastCourseModal = document.getElementById(`${courseId}-modal`);
+                
+                // Update payment summary
+                updatePaymentSummary();
+                
+                // Close course modal and open payment modal
+                if (lastCourseModal) {
+                    lastCourseModal.style.display = 'none';
+                }
+                
+                paymentModal.style.display = 'block';
+            });
+        });
+        
+        // Payment option selection
+        paymentOptions.forEach(option => {
+            option.addEventListener('click', function() {
+                paymentOptions.forEach(opt => opt.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Show/hide payment forms based on selection
+                const method = this.getAttribute('data-method');
+                const cardForm = document.getElementById('card-payment-form');
+                
+                if (method === 'card') {
+                    cardForm.style.display = 'block';
+                } else {
+                    cardForm.style.display = 'none';
+                }
+            });
+        });
+        
+        // Apply coupon code
+        applyCouponBtn.addEventListener('click', function() {
+            const couponCode = document.getElementById('coupon-code').value;
+            const couponMessage = document.getElementById('coupon-message');
+            
+            // Simple coupon validation
+            if (couponCode === 'FLM2025') {
+                couponApplied = true;
+                couponMessage.innerHTML = '<span style="color: var(--success);">Coupon applied successfully! 10% discount applied.</span>';
+                updatePaymentSummary();
+            } else if (couponCode === '') {
+                couponMessage.innerHTML = '<span style="color: var(--danger);">Please enter a coupon code.</span>';
+            } else {
+                couponMessage.innerHTML = '<span style="color: var(--danger);">Invalid coupon code. Please try again.</span>';
+            }
+        });
+        
+        // Complete payment
+        completePaymentBtn.addEventListener('click', function() {
+            // Simple validation
+            const email = document.getElementById('email').value;
+            const cardNumber = document.getElementById('card-number').value;
+            const expiryDate = document.getElementById('expiry-date').value;
+            const cvv = document.getElementById('cvv').value;
+            const cardName = document.getElementById('card-name').value;
+            
+            if (!email || !cardNumber || !expiryDate || !cvv || !cardName) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+            
+            // Show success message
+            document.getElementById('payment-form').style.display = 'none';
+            document.getElementById('payment-success').style.display = 'block';
+            document.getElementById('success-course-name').textContent = getCourseName(currentCourse);
+        });
+        
+        // Back to courses button
+        backToCoursesBtn.addEventListener('click', function() {
+            paymentModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+            resetPaymentForm();
+        });
+        
+        // Back to course button
+        backToCourseBtn.addEventListener('click', function() {
+            paymentModal.style.display = 'none';
+            
+            // Reopen the last course modal
+            if (lastCourseModal) {
+                lastCourseModal.style.display = 'block';
+            }
+        });
+        
+        // Filter courses
+        function filterCourses() {
+            const category = categoryFilter.value;
+            const level = levelFilter.value;
+            const duration = durationFilter.value;
+            const searchTerm = searchInput.value.toLowerCase();
+            
+            courseCards.forEach(card => {
+                const cardCategory = card.getAttribute('data-category');
+                const cardLevel = card.getAttribute('data-level');
+                const cardDuration = card.getAttribute('data-duration');
+                const cardTitle = card.querySelector('h3').textContent.toLowerCase();
+                
+                const categoryMatch = category === 'all' || cardCategory === category;
+                const levelMatch = level === 'all' || cardLevel === level;
+                const durationMatch = duration === 'all' || cardDuration === duration;
+                const searchMatch = cardTitle.includes(searchTerm);
+                
+                if (categoryMatch && levelMatch && durationMatch && searchMatch) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+        
+        // Add event listeners for filters
+        categoryFilter.addEventListener('change', filterCourses);
+        levelFilter.addEventListener('change', filterCourses);
+        durationFilter.addEventListener('change', filterCourses);
+        searchInput.addEventListener('input', filterCourses);
+        searchButton.addEventListener('click', filterCourses);
+        
+        // Update payment summary
+        function updatePaymentSummary() {
+            const coursePriceElement = document.getElementById('course-price');
+            const taxAmountElement = document.getElementById('tax-amount');
+            const totalAmountElement = document.getElementById('total-amount');
+            
+            const platformFee = 99;
+            const taxRate = 0.1; // 10% tax
+            
+            let subtotal = currentPrice + platformFee;
+            let tax = subtotal * taxRate;
+            let total = subtotal + tax;
+            
+            // Apply coupon discount if applicable
+            if (couponApplied) {
+                const discount = total * 0.1; // 10% discount
+                total -= discount;
+            }
+            
+            // Update payment summary with proper formatting
+            coursePriceElement.textContent = `₹${currentPrice.toFixed(2)}`;
+            taxAmountElement.textContent = `₹${tax.toFixed(2)}`;
+            totalAmountElement.textContent = `₹${total.toFixed(2)}`;
+        }
+        
+        // Get course name from ID
+        function getCourseName(courseId) {
+            const courseNames = {
+                'java-fullstack': 'AI Powered Java Full Stack',
+                'digital-marketing': 'AI Powered Digital Marketing',
+                'data-analytics': 'AI Powered Data Analytics',
+                'graphic-design': 'AI Powered Graphic Design',
+                'cybersecurity': 'AI Powered Cybersecurity',
+                'cloud-computing': 'AI Powered Cloud Computing',
+                'python-programming': 'Python Programming',
+                'machine-learning': 'Machine Learning'
+            };
+            
+            return courseNames[courseId] || 'Course';
+        }
+        
+        // Reset payment form
+        function resetPaymentForm() {
+            document.getElementById('payment-form').style.display = 'block';
+            document.getElementById('payment-success').style.display = 'none';
+            document.getElementById('coupon-code').value = '';
+            document.getElementById('coupon-message').innerHTML = '';
+            document.getElementById('email').value = '';
+            document.getElementById('card-number').value = '';
+            document.getElementById('expiry-date').value = '';
+            document.getElementById('cvv').value = '';
+            document.getElementById('card-name').value = '';
+            couponApplied = false;
+            
+            // Reset payment summary
+            document.getElementById('course-price').textContent = '₹0.00';
+            document.getElementById('tax-amount').textContent = '₹0.00';
+            document.getElementById('total-amount').textContent = '₹0.00';
+        }
+        
+        // Add animation to course cards on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        courseCards.forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(card);
+        });
+    });
+</script>
+
+</body>
+</html>
